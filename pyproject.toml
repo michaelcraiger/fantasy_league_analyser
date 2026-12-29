@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fpl-luck"
+version = "1.0.0"
+description = "How lucky were you in your Fantasy Premier League (FPL) head-to-head league? Replays the season with thousands of random fixture lists."
+readme = "README.md"
+authors = [{ name = "Michael Craig" }]
+requires-python = ">=3.10"
+dependencies = ["matplotlib>=3.7", "numpy>=1.24"]
+keywords = ["fantasy-premier-league", "fpl", "head-to-head", "monte-carlo-simulation", "fantasy-football", "sports-analytics"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff"]
+
+[project.scripts]
+fpl-luck = "fpl_luck:main"
+
+[project.urls]
+Source = "https://github.com/michaelcraiger/fantasy_league_analyser"
+
+[tool.setuptools]
+py-modules = ["fpl_luck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
